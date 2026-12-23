@@ -3746,7 +3746,123 @@ Receiver | Accepts the packet that carries its IP address
 
 **Remember:** An IP address is the network address of a device; it tells the network where to deliver the data.
 
-@@ 72 Subnet
+
+@@ 72 Local Network vs Global Network
+## IP Address vs MAC Address – Local Network vs Global Network
+
+### 1. What is a Local Network (LAN)?
+
+A **Local Area Network (LAN)** is a network that connects devices within a limited geographical area, such as a home, office, school, or building.
+
+**Example: Home Wi-Fi network**
+
+- Your Mac
+- Your mobile phone
+- Your smart TV
+- Your Wi-Fi printer
+
+All these devices can communicate through your local network.
+
+Example IP addresses:
+
+| Device | IP address | MAC address |
+| --- | --- | --- |
+| Mac | 192.168.1.10 | AA:AA:AA:AA:AA:AA |
+| Mobile | 192.168.1.20 | BB:BB:BB:BB:BB:BB |
+| Smart TV | 192.168.1.30 | CC:CC:CC:CC:CC:CC |
+
+**How IP and MAC work in a local network:**
+
+1. Suppose your Mac wants to send a file to your mobile.
+2. Your Mac knows your mobile's IP address: `192.168.1.20`.
+3. It uses ARP to find the MAC address associated with that IP.
+4. Your Mac creates a network frame containing:
+   - Source MAC: Mac's MAC address.
+   - Destination MAC: Mobile's MAC address.
+   - Source IP: Mac's IP address.
+   - Destination IP: Mobile's IP address.
+5. The Wi-Fi network delivers the frame to your mobile.
+
+**Key point:** In a local network, IP identifies the destination, and MAC helps deliver the frame to the destination interface.
+
+### 2. What is a Global Network (Internet)?
+
+The **Internet** is a worldwide network that connects millions of smaller networks across different countries.
+
+For example:
+
+- Your home network in Hyderabad.
+- A company's office network in the USA.
+- Google's data centre network.
+- YouTube's server network.
+
+All these networks communicate through routers and internet service providers (ISPs).
+
+**Example: Opening YouTube from your Mac**
+
+Your Mac wants to communicate with a YouTube server.
+
+**How IP and MAC work across the internet:**
+
+1. Your Mac identifies YouTube's destination IP address.
+2. It recognizes that YouTube is outside its local network.
+3. It identifies its router as the next destination.
+4. It uses ARP to find the router's local interface MAC address, if needed.
+5. Your Mac creates a frame:
+   - Source MAC: Your Mac's MAC.
+   - Destination MAC: Router's MAC.
+   - Source IP: Your Mac's private IP.
+   - Destination IP: YouTube server's IP.
+6. The router receives the frame and forwards the IP packet towards the internet.
+7. At each network hop, a new link-layer frame is created for the next link, using the appropriate MAC addresses.
+8. The packet eventually reaches the destination network and YouTube server.
+
+**Key point:** Across the internet, IP addresses help packets reach their destination networks, while MAC addresses handle delivery over each local network link.
+
+### 3. Visual comparison
+
+**A. Local network communication**
+
+```flow
+Your Mac | IP 192.168.1.10 · MAC AA:AA...
+Local network delivery using MAC | Same Wi-Fi / LAN
+Your Mobile | IP 192.168.1.20 · MAC BB:BB...
+```
+
+**B. Internet communication**
+
+```flow
+Your Mac | Private IP 192.168.1.10 · MAC destination = Router's MAC
+Your Wi-Fi Router | Default gateway
+Other routers and networks | Forward by destination IP
+YouTube Server | Destination IP = YouTube's IP
+```
+
+### 4. Final comparison
+
+| Concept | Local network | Internet |
+| --- | --- | --- |
+| Communication | Device to device within a local network | Across different networks |
+| IP address | Identifies the local destination interface | Helps identify and route towards the destination network |
+| MAC address | Destination device's MAC is used for direct local delivery | Next-hop router's MAC is used on the current local link |
+| Main forwarding device | Switch / Wi-Fi access point | Routers |
+| Example | Mac sending a file to mobile | Mac opening YouTube |
+
+### 5. Key points to remember
+
+1. **Local Network:** Connects nearby devices within a home, office, or building.
+2. **Internet:** Connects different networks worldwide.
+3. **IP Address:** Provides logical addressing for communication between networks.
+4. **MAC Address:** Provides link-layer addressing for local delivery over a network link.
+5. **ARP:** Discovers a local MAC address using a known IPv4 address.
+6. **Router:** Connects different networks and forwards packets based on destination IP addresses.
+7. **Important:** IP addresses normally remain the same across the journey, while MAC addresses change at each link. NAT and other network mechanisms can modify IP addresses.
+
+**One-line summary:**
+
+IP helps data find its destination across networks; MAC helps deliver data to the next interface on each local network link.
+
+@@ 73 Subnet
 ## What is a Subnet?
 
 A **subnet** (subnetwork) is a smaller network created by dividing a larger IP network. All devices in a subnet share the same beginning part of their IP address.
@@ -3798,7 +3914,7 @@ Router | Forwards the data to the other subnet
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 6 (part 2)">
-@@ 73 Router
+@@ 74 Router
 ## What is a Router?
 
 A **router** is a network device that connects different networks and forwards data packets between them. It reads the destination IP address of each packet and chooses the best next step towards that destination.
@@ -3843,7 +3959,7 @@ Repeat | Each router does the same until the packet arrives
 
 **Remember:** A router connects networks and forwards packets using IP addresses.
 
-@@ 74 Switch
+@@ 75 Switch
 ## What is a Switch?
 
 A **switch** is a network device that connects devices inside the same local network. It uses MAC addresses to send each frame only to the device it is meant for.
@@ -3891,7 +4007,7 @@ Forward | It sends the frame only to that port
 
 **Remember:** A switch connects devices within one network and delivers frames by MAC address.
 
-@@ 75 Modem
+@@ 76 Modem
 ## What is a Modem?
 
 A **modem** (modulator–demodulator) is a device that converts the digital data of your network into the type of signal used by your internet provider's line, and converts incoming signals back into digital data.
@@ -3936,7 +4052,7 @@ Demodulation | Incoming signals are converted back into digital data
 
 **Remember:** The modem brings the internet connection into the building; the router shares it among the devices.
 
-@@ 76 DNS
+@@ 77 DNS
 ## What is DNS?
 
 **DNS (Domain Name System)** is the system that translates human-friendly domain names, such as `www.google.com`, into the IP addresses that computers use to find each other.
@@ -3987,7 +4103,7 @@ Answer | The IP address is returned and remembered for some time
 
 **Remember:** DNS is the phone book of the internet; it turns names into IP addresses.
 
-@@ 77 ISP
+@@ 78 ISP
 ## What is an ISP?
 
 An **ISP (Internet Service Provider)** is a company that provides internet access to homes, offices and data centers. Examples are Jio, Airtel, BSNL and ACT Fibernet.
@@ -4030,7 +4146,7 @@ Destination | The data reaches the network where the server lives
 
 **Remember:** An ISP is your gateway to the internet; all your traffic passes through it.
 
-@@ 78 Internet Overview
+@@ 79 Internet Overview
 ## What is the Internet?
 
 The **Internet** is a global network of interconnected networks. Billions of devices are connected through it, and they all use the same set of rules (the TCP/IP protocols) to communicate.
@@ -4077,7 +4193,7 @@ Common protocols | IP for addressing, TCP for reliable delivery, DNS for names
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 7 (part 1)">
-@@ 79 TCP/IP Model
+@@ 80 TCP/IP Model
 ## What is the TCP/IP Model?
 
 The **TCP/IP model** is the set of layered rules that the internet actually uses for communication. It divides the work of sending data into four layers, and each layer has one clear job.
@@ -4124,7 +4240,7 @@ Link layer | Ethernet or Wi-Fi carries it to the next device
 
 **Remember:** The TCP/IP model has four layers, and each layer adds its own information to the data it carries.
 
-@@ 80 OSI Model
+@@ 81 OSI Model
 ## What is the OSI Model?
 
 The **OSI (Open Systems Interconnection) model** is a reference model that describes network communication in **seven layers**. It is mainly used for teaching and for discussing where a network function or a problem belongs.
@@ -4172,7 +4288,7 @@ Receiver, layer 1 to layer 7 | Each layer removes its header and passes the data
 
 **Remember:** OSI has seven layers and is a way to think and talk; TCP/IP has four layers and is what actually runs.
 
-@@ 81 Ethernet
+@@ 82 Ethernet
 ## What is Ethernet?
 
 **Ethernet** is the most common technology for connecting devices in a wired local network. It defines the cables, the signals and the format of the data units, which are called **frames**.
@@ -4218,7 +4334,7 @@ Switch | Delivers the frame to the port of the destination MAC address
 
 **Remember:** Ethernet carries frames between devices on the same local network using MAC addresses.
 
-@@ 82 IP
+@@ 83 IP
 ## What is IP (Internet Protocol)?
 
 **IP (Internet Protocol)** is the set of rules for addressing and routing data across networks. It puts data into **packets**, labels each packet with source and destination IP addresses, and moves it from network to network until it arrives.
@@ -4267,7 +4383,7 @@ Delivery | The destination machine receives the packet
 
 **Remember:** IP delivers packets to the right machine on a best-effort basis; it does not guarantee delivery.
 
-@@ 83 TCP
+@@ 84 TCP
 ## What is TCP?
 
 **TCP (Transmission Control Protocol)** is a transport protocol that provides reliable, ordered delivery of data between two applications. It creates a connection first, and then makes sure that every byte arrives, in the right order.
@@ -4316,7 +4432,7 @@ Close | Both sides end the connection
 
 **Remember:** TCP is reliable and ordered; it trades a little speed for the guarantee that the data arrives correctly.
 
-@@ 84 UDP
+@@ 85 UDP
 ## What is UDP?
 
 **UDP (User Datagram Protocol)** is a simple transport protocol that sends data without creating a connection and without checking whether it arrived. Each message is called a **datagram**.
@@ -4362,7 +4478,7 @@ Receiver | Gets it, or does not; there is no confirmation
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 7 (part 2)">
-@@ 85 Ports
+@@ 86 Ports
 ## What is a Port?
 
 A **port** is a number from 0 to 65535 that identifies a specific application or service on a computer. The IP address brings data to the right machine, and the port brings it to the right program on that machine.
@@ -4413,7 +4529,7 @@ Delivery | Gives the data to the application that listens on that port
 
 **Remember:** The IP address finds the machine; the port finds the application on that machine.
 
-@@ 86 Sockets
+@@ 87 Sockets
 ## What is a Socket?
 
 A **socket** is an endpoint of a network connection. It is the object that a program uses to send and receive data over the network, and it is identified by an IP address, a port and a protocol.
@@ -4466,7 +4582,7 @@ Close | The sockets are closed when the work is finished
 
 **Remember:** A socket is the program's doorway to the network: IP address plus port plus protocol.
 
-@@ 87 Packet Flow
+@@ 88 Packet Flow
 ## What is Packet Flow?
 
 **Packet flow** is the journey that data takes from the sending application to the receiving application. On the way down, each layer wraps the data with its own header; on the way up at the receiver, each layer removes its header.
@@ -4516,7 +4632,7 @@ Network | Routers forward the packet until it reaches the receiver, which unwrap
 
 **Remember:** Data is wrapped layer by layer when it is sent and unwrapped layer by layer when it is received.
 
-@@ 88 Reliability
+@@ 89 Reliability
 ## What is Reliability in Networking?
 
 **Reliability** means that data sent from one side arrives at the other side completely, correctly and in the right order, even though the network underneath can lose, repeat or reorder packets.
@@ -4564,7 +4680,7 @@ Flow control | The sender slows down if the receiver is busy
 
 **Remember:** TCP makes the connection reliable; your application must still handle timeouts, retries and duplicates.
 
-@@ 89 Error Handling
+@@ 90 Error Handling
 ## What is Error Handling in Networking?
 
 **Error handling** in networking is the way that problems, such as damaged data, lost packets and unreachable machines, are detected and then recovered from or reported.
@@ -4613,7 +4729,7 @@ Application | Receives an error or an exception and decides what to do
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 8 (part 1)">
-@@ 90 Browser Architecture
+@@ 91 Browser Architecture
 ## What is Browser Architecture?
 
 **Browser architecture** is the internal structure of a web browser: the main parts it is made of and how they work together to fetch a web page and show it on the screen.
@@ -4662,7 +4778,7 @@ JavaScript | Runs and may call backend APIs for more data
 
 **Remember:** A browser is a complex HTTP client that fetches resources from servers and turns them into a visible page.
 
-@@ 91 URL
+@@ 92 URL
 ## What is a URL?
 
 A **URL (Uniform Resource Locator)** is the address of a resource on the internet. It tells the client which protocol to use, which server to contact, and which resource to ask for.
@@ -4712,7 +4828,7 @@ Path and query | Tell the server which resource and which options are wanted
 
 **Remember:** A URL tells the client how to connect, where to connect, and what to ask for.
 
-@@ 92 DNS Resolution
+@@ 93 DNS Resolution
 ## What is DNS Resolution?
 
 **DNS resolution** is the step-by-step process of finding the IP address that belongs to a domain name. It happens before the browser can open a connection to the server.
@@ -4759,7 +4875,7 @@ TCP connection | The browser can now connect to the server
 
 **Remember:** DNS resolution turns a name into an IP address before any connection can be made.
 
-@@ 93 HTTP
+@@ 94 HTTP
 ## What is HTTP?
 
 **HTTP (HyperText Transfer Protocol)** is the protocol that clients and servers use to communicate on the web. The client sends a **request**, and the server returns a **response**.
@@ -4815,7 +4931,7 @@ Client | Reads the response and uses the data
 
 **Remember:** HTTP is a simple request–response conversation between a client and a server.
 
-@@ 94 HTTPS
+@@ 95 HTTPS
 ## What is HTTPS?
 
 **HTTPS (HTTP Secure)** is HTTP sent through an encrypted connection. The encryption is provided by **TLS**. It protects the data from being read or changed while it travels, and it proves that the server is the real one.
@@ -4859,7 +4975,7 @@ Encrypted HTTP | Normal HTTP requests and responses travel inside the encrypted 
 
 **Remember:** HTTPS is HTTP inside an encrypted TLS connection; it gives privacy, integrity and identity.
 
-@@ 95 TLS/SSL
+@@ 96 TLS/SSL
 ## What are TLS and SSL?
 
 **TLS (Transport Layer Security)** is the protocol that encrypts data sent over a network and verifies the identity of the server. **SSL (Secure Sockets Layer)** is its older version, which is no longer safe. People still say "SSL", but what is used today is TLS.
@@ -4909,7 +5025,7 @@ Encrypted data | All data is encrypted with the shared key
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 8 (part 2)">
-@@ 96 Cookies
+@@ 97 Cookies
 ## What is a Cookie?
 
 A **cookie** is a small piece of data that a server asks the browser to store. The browser then sends it back automatically with every later request to the same site.
@@ -4961,7 +5077,7 @@ Server | Reads the cookie and recognizes the user
 
 **Remember:** A cookie is a small note that the server gives the browser, and the browser returns it with every request.
 
-@@ 97 Sessions
+@@ 98 Sessions
 ## What is a Session?
 
 A **session** is a way for a server to remember a user across many requests. Because HTTP is stateless, the server creates a session after login and uses a session ID to recognize the same user in later requests.
@@ -5007,7 +5123,7 @@ Logout or expiry | The session is deleted
 
 **Remember:** HTTP forgets everything between requests; a session is how the server remembers who you are.
 
-@@ 98 Authentication
+@@ 99 Authentication
 ## What is Authentication?
 
 **Authentication** is the process of verifying **who** a user or a system is. It answers the question: "Are you really the person you claim to be?"
@@ -5059,7 +5175,7 @@ Later requests | The session ID or the token proves the user's identity
 
 **Remember:** Authentication is about identity: proving who you are.
 
-@@ 99 Authorization
+@@ 100 Authorization
 ## What is Authorization?
 
 **Authorization** is the process of deciding **what** an authenticated user is allowed to do. It answers the question: "Do you have permission to do this?"
@@ -5112,7 +5228,7 @@ Decision | The action is allowed, or the server returns 403 Forbidden
 
 **Remember:** Authentication proves identity; authorization checks permission. Authentication always comes first.
 
-@@ 100 REST APIs
+@@ 101 REST APIs
 ## What is a REST API?
 
 A **REST API** is a way for programs to communicate over HTTP, where data is treated as **resources**. Each resource has a URL, and standard HTTP methods are used to read and change it.
@@ -5173,7 +5289,7 @@ Response | A status code and JSON are returned to the client
 
 **Remember:** A REST API exposes resources through URLs and uses HTTP methods to work on them.
 
-@@ 101 JSON
+@@ 102 JSON
 ## What is JSON?
 
 **JSON (JavaScript Object Notation)** is a lightweight text format for representing structured data. It is easy for people to read and easy for programs to create and parse, and it is the most common format for API requests and responses.
@@ -5228,7 +5344,7 @@ Deserialization | The receiver converts the JSON text back into an object
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 9 (part 1)">
-@@ 102 Why Databases Exist?
+@@ 103 Why Databases Exist?
 ## Why do Databases exist?
 
 A **database** is an organized collection of data, managed by software called a **database management system (DBMS)**. Databases exist because applications need to store large amounts of data safely, find it quickly, and let many users work with it at the same time.
@@ -5280,7 +5396,7 @@ Recovery | Protects the data when a crash or a failure happens
 
 **Remember:** Databases exist to store data safely, find it quickly and share it correctly among many users.
 
-@@ 103 Data Persistence
+@@ 104 Data Persistence
 ## What is Data Persistence?
 
 **Data persistence** means that data continues to exist after the program that created it has stopped, and even after the computer has been restarted. Persistent data is stored on permanent storage, such as an SSD.
@@ -5324,7 +5440,7 @@ Restart | The data is read back from disk and is available again
 
 **Remember:** Persistence means that the data outlives the program; RAM forgets, disk remembers.
 
-@@ 104 Tables
+@@ 105 Tables
 ## What is a Table?
 
 A **table** is the basic structure in which a relational database stores data. It organizes data into rows and columns, and each table holds one kind of thing, such as users or orders.
@@ -5380,7 +5496,7 @@ Update or delete | Change or remove rows
 
 **Remember:** A table stores one kind of thing as rows and columns.
 
-@@ 105 Rows
+@@ 106 Rows
 ## What is a Row?
 
 A **row** (also called a **record**) is a single entry in a table. It contains one value for each column and represents one item, such as one user or one order.
@@ -5430,7 +5546,7 @@ DELETE | Removes rows from the table
 
 **Remember:** One row is one record: a single item with a value for each column.
 
-@@ 106 Columns
+@@ 107 Columns
 ## What is a Column?
 
 A **column** (also called a **field** or an **attribute**) is one named piece of information that every row in a table has. Each column has a **data type** that decides what kind of values it can hold.
@@ -5479,7 +5595,7 @@ Value | Each row stores one value in that column
 
 **Remember:** A column is one attribute with a name and a data type, shared by all rows of the table.
 
-@@ 107 Keys
+@@ 108 Keys
 ## What is a Key?
 
 A **key** is a column, or a group of columns, that is used to identify rows in a table or to connect rows of one table with rows of another table.
@@ -5534,7 +5650,7 @@ Join | Queries use the keys to bring related rows together
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 9 (part 2)">
-@@ 108 Relationships
+@@ 109 Relationships
 ## What is a Relationship?
 
 A **relationship** is a connection between two tables that shows how their rows are linked to each other. Relationships are built with foreign keys.
@@ -5583,7 +5699,7 @@ Join | A query combines the related rows from both tables
 
 **Remember:** Relationships connect tables through keys, so that data is stored once and linked wherever it is needed.
 
-@@ 109 SQL
+@@ 110 SQL
 ## What is SQL?
 
 **SQL (Structured Query Language)** is the standard language for working with relational databases. It is used to define tables and to insert, read, update and delete data.
@@ -5639,7 +5755,7 @@ Execute | The rows are read or changed and the result is returned
 
 **Remember:** SQL describes **what** data you want; the database decides how to get it.
 
-@@ 110 Indexes
+@@ 111 Indexes
 ## What is an Index?
 
 An **index** is an additional data structure that the database keeps so that it can find rows quickly, without reading the whole table.
@@ -5690,7 +5806,7 @@ Fetch | It reads only the matching rows from the table
 
 **Remember:** An index makes reads faster and writes slightly slower; create it on the columns you search by.
 
-@@ 111 Transactions
+@@ 112 Transactions
 ## What is a Transaction?
 
 A **transaction** is a group of database operations that are treated as one single unit of work. Either all of them succeed, or none of them takes effect.
@@ -5738,7 +5854,7 @@ ROLLBACK | If anything failed, all changes are undone
 
 **Remember:** A transaction is all or nothing; it keeps your data correct even when something fails halfway.
 
-@@ 112 ACID
+@@ 113 ACID
 ## What is ACID?
 
 **ACID** is a set of four properties that a database guarantees for transactions, so that data stays correct even when errors, crashes or many simultaneous users are involved. The letters stand for **Atomicity, Consistency, Isolation and Durability**.
@@ -5785,7 +5901,7 @@ Durability | Committed data is never lost
 
 **Remember:** ACID means that transactions are all-or-nothing, valid, independent and permanent.
 
-@@ 113 Connection Pools
+@@ 114 Connection Pools
 ## What is a Database Connection Pool?
 
 A **connection pool** is a set of database connections that are opened in advance and reused again and again, instead of opening a new connection for every request.
@@ -5834,7 +5950,7 @@ Return | The connection goes back to the pool for the next request
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 10 (part 1)">
-@@ 114 What is a Server?
+@@ 115 What is a Server?
 ## What is a Server?
 
 A **server** is a program that waits for requests from other programs (clients), processes them and sends back responses. The word is also used for the machine on which such a program runs.
@@ -5884,7 +6000,7 @@ Respond | The server sends the result back and waits for the next request
 
 **Remember:** A server is anything that listens for requests and answers them.
 
-@@ 115 Request Lifecycle
+@@ 116 Request Lifecycle
 ## What is the Request Lifecycle?
 
 The **request lifecycle** is the complete sequence of steps that one request goes through inside a backend application, from the moment it arrives until the response is sent back.
@@ -5935,7 +6051,7 @@ Respond | The result is converted to JSON and sent to the client
 
 **Remember:** Every request follows the same path: receive, check, route, process and respond.
 
-@@ 116 Application Servers
+@@ 117 Application Servers
 ## What is an Application Server?
 
 An **application server** is software that runs your application code. It accepts network requests, passes them to your code, and takes care of common needs such as threads, connections and security.
@@ -5982,7 +6098,7 @@ Response | The server sends the result back to the client
 
 **Remember:** An application server is the runtime that hosts your application and connects it to the network.
 
-@@ 117 Tomcat
+@@ 118 Tomcat
 ## What is Tomcat?
 
 **Apache Tomcat** is an open-source Java web server and servlet container. It receives HTTP requests and passes them to Java code. Spring Boot includes an embedded Tomcat by default.
@@ -6036,7 +6152,7 @@ Response | Tomcat writes the HTTP response to the client
 
 **Remember:** Tomcat is the HTTP server inside your Spring Boot application; it turns network requests into Java method calls.
 
-@@ 118 Spring Boot Internals
+@@ 119 Spring Boot Internals
 ## What happens inside Spring Boot?
 
 **Spring Boot** is a framework that makes it easy to create Java backend applications that are ready to run. Internally it does three main things: it creates and connects objects (beans), it configures them automatically, and it starts an embedded web server.
@@ -6088,7 +6204,7 @@ Embedded server | Tomcat starts and the application is ready for requests
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 10 (part 2)">
-@@ 119 Thread Pools
+@@ 120 Thread Pools
 ## What is a Thread Pool?
 
 A **thread pool** is a group of threads that are created in advance and reused to run many tasks. Instead of creating a new thread for every task, the task is given to a free thread from the pool.
@@ -6135,7 +6251,7 @@ Reuse | The thread returns to the pool and takes the next task
 
 **Remember:** A thread pool reuses a limited number of threads, which saves resources and protects the server from overload.
 
-@@ 120 Connection Pools
+@@ 121 Connection Pools
 ## What is a Connection Pool for outbound resources?
 
 A **connection pool** is a set of open connections to an external system that are kept ready and reused. Besides databases, backend servers also pool connections to other services, such as HTTP APIs, Redis and message brokers.
@@ -6185,7 +6301,7 @@ Limit | When all are busy, new requests wait or fail fast
 
 **Remember:** Pool every expensive connection your server makes, and always set a limit and a timeout.
 
-@@ 121 Caching
+@@ 122 Caching
 ## What is Caching?
 
 **Caching** is storing a copy of data in a fast place, so that later requests for the same data can be answered quickly without doing the slow work again.
@@ -6238,7 +6354,7 @@ Expiry | Old entries are removed after a set time (TTL)
 
 **Remember:** Caching trades memory and freshness for speed; always decide how and when the cached data is refreshed.
 
-@@ 122 Logging
+@@ 123 Logging
 ## What is Logging?
 
 **Logging** is the practice of recording messages about what an application is doing while it runs. These messages are called **logs**, and they are saved so that developers can understand what happened later.
@@ -6289,7 +6405,7 @@ Search | Developers search the logs to investigate problems
 
 **Remember:** Logs are the story of what your application did; without them, problems in production cannot be investigated.
 
-@@ 123 Monitoring
+@@ 124 Monitoring
 ## What is Monitoring?
 
 **Monitoring** is the continuous observation of a running system. It collects numbers (metrics) about the system's health and performance, shows them on dashboards and sends alerts when something is wrong.
@@ -6345,7 +6461,7 @@ Alert | A notification is sent when a value crosses its limit
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 11 (part 1)">
-@@ 124 Data Centers
+@@ 125 Data Centers
 ## What is a Data Center?
 
 A **data center** is a building, or a group of buildings, designed to hold a very large number of servers together with everything they need: electricity, cooling, network connections and physical security.
@@ -6393,7 +6509,7 @@ Security | Guards, cameras and access control protect the building
 
 **Remember:** A data center is the physical home of servers; the cloud is made of many such buildings around the world.
 
-@@ 125 Virtual Machines
+@@ 126 Virtual Machines
 ## What is a Virtual Machine?
 
 A **virtual machine (VM)** is a computer created by software. It runs on a physical server but behaves like a separate computer, with its own operating system, CPU, memory and disk.
@@ -6441,7 +6557,7 @@ Applications | Run on the guest OS as usual
 
 **Remember:** A virtual machine is a complete computer made by software, sharing a physical server with other VMs.
 
-@@ 126 Containers
+@@ 127 Containers
 ## What is a Container?
 
 A **container** is a lightweight, isolated environment for running an application. It packages the application together with everything it needs (runtime, libraries and settings), and it shares the operating system kernel of the host machine.
@@ -6488,7 +6604,7 @@ Shared kernel | All containers use the kernel of the host operating system
 
 **Remember:** A container packs an application with everything it needs, so that it runs the same on every machine.
 
-@@ 127 Docker
+@@ 128 Docker
 ## What is Docker?
 
 **Docker** is the most popular tool for building, sharing and running containers. It lets you describe an application's environment in a file, build an image from that file, and run the image as a container anywhere.
@@ -6542,7 +6658,7 @@ docker run | Starts a container from the image
 
 **Remember:** A Dockerfile builds an image, and an image runs as a container.
 
-@@ 128 Kubernetes
+@@ 129 Kubernetes
 ## What is Kubernetes?
 
 **Kubernetes** (often written as **K8s**) is a system that runs and manages containers across a group of machines. It starts containers, restarts them when they fail, increases or decreases their number, and routes network traffic to them.
@@ -6600,7 +6716,7 @@ Self-healing | Failed pods are replaced automatically
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 11 (part 2)">
-@@ 129 Load Balancers
+@@ 130 Load Balancers
 ## What is a Load Balancer?
 
 A **load balancer** is a component that receives incoming requests and distributes them across several servers, so that no single server is overloaded and the service continues even if one server fails.
@@ -6649,7 +6765,7 @@ Response | The answer returns to the client through the load balancer
 
 **Remember:** A load balancer spreads traffic across servers and keeps the service available when a server fails.
 
-@@ 130 CDN
+@@ 131 CDN
 ## What is a CDN?
 
 A **CDN (Content Delivery Network)** is a network of servers placed in many locations around the world. It stores copies of content, such as images, videos and scripts, and delivers them to each user from the nearest location.
@@ -6695,7 +6811,7 @@ Expiry | After the cache time ends, the edge server fetches a fresh copy
 
 **Remember:** A CDN keeps copies of your content close to users, so that it loads faster and your servers do less work.
 
-@@ 131 Cloud Storage
+@@ 132 Cloud Storage
 ## What is Cloud Storage?
 
 **Cloud storage** is a service from a cloud provider that stores your data on its infrastructure and makes it available over the network. You pay for the amount you use, and the provider takes care of the disks, the copies and the capacity.
@@ -6741,7 +6857,7 @@ Download | Applications and users fetch the object when they need it
 
 **Remember:** Cloud storage gives practically unlimited, durable space; use object storage for files and a database for structured data.
 
-@@ 132 Cloud Networking
+@@ 133 Cloud Networking
 ## What is Cloud Networking?
 
 **Cloud networking** is the set of virtual network components that a cloud provider gives you to connect and protect your cloud resources. You define networks, subnets, routes and firewall rules in software, instead of using physical cables and devices.
@@ -6792,7 +6908,7 @@ Security groups | Firewall rules that allow only the necessary traffic
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 12 (part 1)">
-@@ 133 Monolith vs Microservices
+@@ 134 Monolith vs Microservices
 ## What are Monolith and Microservices?
 
 A **monolith** is an application in which all features are built and deployed together as one single unit. **Microservices** is an approach in which the application is divided into many small, independent services, and each service does one business job and is deployed separately.
@@ -6842,7 +6958,7 @@ Network communication | Services call each other through APIs or messages
 
 **Remember:** A monolith is simple but grows heavy; microservices are flexible but complex. Choose according to the size of the team and the system.
 
-@@ 134 Service Communication
+@@ 135 Service Communication
 ## What is Service Communication?
 
 **Service communication** is the way separate services exchange data and requests with each other. There are two main styles: **synchronous**, where the caller waits for an answer, and **asynchronous**, where the caller sends a message and continues its work.
@@ -6889,7 +7005,7 @@ Later processing | Service B reads the message when it is ready
 
 **Remember:** Use synchronous calls when you need the answer now, and asynchronous messages when the work can happen later.
 
-@@ 135 API Gateways
+@@ 136 API Gateways
 ## What is an API Gateway?
 
 An **API gateway** is a server that acts as the single entry point for all client requests to a group of backend services. It receives each request, applies common rules, and forwards it to the right service.
@@ -6935,7 +7051,7 @@ Response | The gateway returns the service's answer to the client
 
 **Remember:** An API gateway is the single front door to your services; it checks, limits and routes every request.
 
-@@ 136 Messaging Systems
+@@ 137 Messaging Systems
 ## What is a Messaging System?
 
 A **messaging system** (also called a **message broker**) is software that receives messages from one application and delivers them to another. The sender and the receiver do not talk to each other directly; the broker sits between them and stores the messages until they are processed.
@@ -6980,7 +7096,7 @@ Acknowledge | The consumer confirms that the message has been processed
 
 **Remember:** A messaging system lets services communicate without waiting for each other, and it keeps messages safe until they are processed.
 
-@@ 137 Event-Driven Architecture
+@@ 138 Event-Driven Architecture
 ## What is Event-Driven Architecture?
 
 **Event-driven architecture** is a design style in which services communicate by producing and reacting to **events**. An event is a record that something has happened, such as "OrderPlaced" or "PaymentReceived".
@@ -7030,7 +7146,7 @@ React | Each service does its own work independently
 
 **Remember:** In event-driven architecture, services do not call each other; they announce what happened and others react.
 
-@@ 138 Distributed Databases
+@@ 139 Distributed Databases
 ## What is a Distributed Database?
 
 A **distributed database** is a database that stores its data on several machines (nodes) instead of one. To applications it still looks like a single database.
@@ -7082,7 +7198,7 @@ Failover | If a node fails, another node takes over
 </script>
 
 <script type="text/markdown" data-chapter="Chapter 12 (part 2) and Final Goal">
-@@ 139 Consistency
+@@ 140 Consistency
 ## What is Consistency?
 
 In distributed systems, **consistency** describes whether all the copies of the data show the same value at the same time. With **strong consistency**, every read returns the latest write. With **eventual consistency**, the copies may differ for a short time, but they become the same soon afterwards.
@@ -7128,7 +7244,7 @@ Eventual consistency | The write is confirmed at once and the copies catch up la
 
 **Remember:** Consistency is about all copies agreeing; decide for each feature how fresh the data must be.
 
-@@ 140 Scalability
+@@ 141 Scalability
 ## What is Scalability?
 
 **Scalability** is the ability of a system to handle more load, such as more users, more requests or more data, by adding resources, without becoming slow or failing.
@@ -7174,7 +7290,7 @@ Distribute | A load balancer spreads the traffic over the servers
 
 **Remember:** Scaling up means a bigger machine; scaling out means more machines. Large systems scale out.
 
-@@ 141 Fault Tolerance
+@@ 142 Fault Tolerance
 ## What is Fault Tolerance?
 
 **Fault tolerance** is the ability of a system to keep working, perhaps with reduced capacity, when some of its parts fail.
@@ -7222,7 +7338,7 @@ Recovery | The failed part is restarted or replaced
 
 **Remember:** In a large system something is always failing; fault tolerance means that the users do not notice.
 
-@@ 142 Observability
+@@ 143 Observability
 ## What is Observability?
 
 **Observability** is the ability to understand what is happening inside a system by looking at the data it produces. The three main kinds of data are **logs**, **metrics** and **traces**.
@@ -7270,7 +7386,7 @@ Investigate | Engineers search and visualize the data to find the cause
 
 **Remember:** Observability is logs, metrics and traces working together, so that you can explain any behaviour of your system.
 
-@@ 143 Complete data flow
+@@ 144 Complete data flow
 ## What is the Complete Data Flow?
 
 The **complete data flow** is the full journey of one user action: from the user's device, through the network, to the backend server and the database, and back to the user as a response. It connects every chapter of this roadmap.
@@ -7538,84 +7654,85 @@ const DATA=[
 {n:69,t:"Network Interface Card",k:"st",c:"p6",g:"Hardware/virtual interface for sending and receiving frames.",h:"<p>Each NIC has a MAC address on Ethernet networks.</p>"},
 {n:70,t:"MAC Address",k:"st",c:"p6",g:"Hardware address used on the local link layer.",h:"<p>Switches forward based on MAC; routers generally do not.</p>"},
 {n:71,t:"IP Address",k:"st",c:"p6",g:"Logical address for locating a host on an IP network.",h:"<p>IPv4/IPv6 identify endpoints your services bind to or call.</p>"},
-{n:72,t:"Subnet",k:"st",c:"p6",g:"A slice of an IP network defined by a mask/prefix.",h:"<p>Cloud VPCs are built from subnets for isolation and routing.</p>"},
-{n:73,t:"Router",k:"st",c:"p6",g:"Forwards packets between networks using IP.",h:"<p>Home gateways and cloud route tables are routers in practice.</p>"},
-{n:74,t:"Switch",k:"st",c:"p6",g:"Forwards frames within a local network using MAC learning.",h:"<p>Connects machines on the same LAN/segment.</p>"},
-{n:75,t:"Modem",k:"st",c:"p6",g:"Modulates signals between digital networks and access links (e.g. ISP).",h:"<p>Often combined with a router in home equipment.</p>"},
-{n:76,t:"DNS",k:"st",c:"p6",g:"Maps human names to IP addresses.",h:"<p>Before HTTP to api.example.com, a DNS lookup finds the IP.</p>"},
-{n:77,t:"ISP",k:"st",c:"p6",g:"Internet Service Provider — connects you to the broader Internet.",h:"<p>Transit path from client networks to public destinations.</p>"},
-{n:78,t:"Internet Overview",k:"st",c:"p6",g:"Global interconnection of networks using IP and shared protocols.",h:"<p>No single owner — peering and routing stitch it together.</p>"},
-{n:79,t:"TCP/IP Model",k:"st",c:"p7",g:"Practical layered model: link, internet, transport, application.",h:"<p>Backend traffic is almost always TCP or UDP over IP.</p>"},
-{n:80,t:"OSI Model",k:"st",c:"p7",g:"Seven-layer teaching model for network functions.",h:"<p>Useful vocabulary even when real stacks collapse layers.</p>"},
-{n:81,t:"Ethernet",k:"st",c:"p7",g:"Dominant LAN link technology using frames and MAC addresses.",h:"<p>Data centers and offices run on Ethernet (or Wi-Fi above it).</p>"},
-{n:82,t:"IP",k:"st",c:"p7",g:"Internet Protocol — addressing and routing of packets.",h:"<p>Best-effort delivery; reliability is left to upper layers like TCP.</p>"},
-{n:83,t:"TCP",k:"st",c:"p7",g:"Reliable, ordered byte streams between applications.",h:"<p>HTTP and most database protocols ride on TCP.</p>"},
-{n:84,t:"UDP",k:"st",c:"p7",g:"Lightweight datagrams without connection or delivery guarantees.",h:"<p>Used where latency matters more than perfect reliability (DNS, some media).</p>"},
-{n:85,t:"Ports",k:"st",c:"p7",g:"16-bit numbers that multiplex services on one IP.",h:"<p>443 for HTTPS, 5432 for Postgres, 8080 for many Spring Boot apps.</p>"},
-{n:86,t:"Sockets",k:"m",c:"p7",g:"OS endpoints combining IP + port + protocol for communication.",h:"<p>Servers listen on sockets; clients connect to them.</p>"},
-{n:87,t:"Packet Flow",k:"f",c:"p7",g:"End-to-end path a packet takes across devices.",h:"<pre class=\"dia flow\">App data\n   ↓\nTCP/UDP segment\n   ↓\nIP packet\n   ↓\nEthernet frame\n   ↓\nWire / Wi-Fi</pre>"},
-{n:88,t:"Reliability",k:"st",c:"p7",g:"TCP retries, acknowledgements, and ordering to survive loss.",h:"<p>Does not replace application-level idempotency for duplicate requests.</p>"},
-{n:89,t:"Error Handling",k:"st",c:"p7",g:"Detection and recovery from corruption or failed delivery.",h:"<p>Checksums, retransmits, and ICMP errors participate at different layers.</p>"},
-{n:90,t:"Browser Architecture",k:"st",c:"p8",g:"UI, networking, rendering, and JS engine in the client.",h:"<p>Browsers are sophisticated HTTP clients of your backend.</p>"},
-{n:91,t:"URL",k:"st",c:"p8",g:"Address of a resource: scheme, host, path, query, fragment.",h:"<p>https://api.example.com/users?id=1 encodes where and what to fetch.</p>"},
-{n:92,t:"DNS Resolution",k:"f",c:"p8",g:"Name → IP before the TCP connection starts.",h:"<pre class=\"dia flow\">URL hostname\n   ↓\nDNS lookup\n   ↓\nIP address\n   ↓\nTCP connect</pre>"},
-{n:93,t:"HTTP",k:"st",c:"p8",g:"Application protocol for requests and responses on the web.",h:"<p>Methods, status codes, headers, and bodies are the language of REST APIs.</p>"},
-{n:94,t:"HTTPS",k:"st",c:"p8",g:"HTTP over a TLS-secured channel.",h:"<p>Encrypts and authenticates the connection; required in production.</p>"},
-{n:95,t:"TLS/SSL",k:"st",c:"p8",g:"Cryptographic handshake and encryption under HTTPS.",h:"<p>Certificates prove server identity; TLS versions and ciphers matter for security.</p>"},
-{n:96,t:"Cookies",k:"st",c:"p8",g:"Small data the server asks the browser to store and send back.",h:"<p>Often carry session identifiers (with Secure/HttpOnly flags).</p>"},
-{n:97,t:"Sessions",k:"m",c:"p8",g:"Server-side (or token) state tying requests to a logged-in user.",h:"<p>Sticky sessions, session stores, and JWT are common patterns.</p>"},
-{n:98,t:"Authentication",k:"m",c:"p8",g:"Proving who the caller is.",h:"<p>Passwords, OAuth, API keys, mTLS — verify identity first.</p>"},
-{n:99,t:"Authorization",k:"m",c:"p8",g:"Deciding what an authenticated caller may do.",h:"<p>Roles, scopes, and policies gate endpoints and data.</p>"},
-{n:100,t:"REST APIs",k:"m",c:"p8",g:"HTTP APIs organized around resources and standard verbs.",h:"<p>Backend developers design and implement these contracts.</p>"},
-{n:101,t:"JSON",k:"st",c:"p8",g:"Common text format for request/response bodies.",h:"<p>Language-independent; watch encoding, dates, and null handling.</p>"},
-{n:102,t:"Why Databases Exist?",k:"st",c:"p9",g:"Durable, queryable, multi-user storage with rules and concurrency control.",h:"<p>Files alone do not give transactions, indexes, or safe concurrent writes.</p>"},
-{n:103,t:"Data Persistence",k:"st",c:"p9",g:"Keeping data across process restarts and crashes.",h:"<p>Databases write durable state; RAM alone is not enough.</p>"},
-{n:104,t:"Tables",k:"st",c:"p9",g:"Named relations holding rows of a defined shape.",h:"<p>The primary structure in relational databases.</p>"},
-{n:105,t:"Rows",k:"st",c:"p9",g:"Single records / tuples in a table.",h:"<p>One user, one order, one product — typically one row each.</p>"},
-{n:106,t:"Columns",k:"st",c:"p9",g:"Named fields with types across all rows.",h:"<p>id, email, created_at are columns.</p>"},
-{n:107,t:"Keys",k:"st",c:"p9",g:"Identifiers and uniqueness constraints (primary, foreign, unique).",h:"<p>Keys protect identity and relationships.</p>"},
-{n:108,t:"Relationships",k:"st",c:"p9",g:"How tables link (1:1, 1:N, N:M).",h:"<p>Foreign keys express and enforce those links.</p>"},
-{n:109,t:"SQL",k:"m",c:"p9",g:"Language to define and query relational data.",h:"<p>SELECT/INSERT/UPDATE/DELETE plus DDL for schema.</p>"},
-{n:110,t:"Indexes",k:"st",c:"p9",g:"Auxiliary structures that speed lookups at write/storage cost.",h:"<p>Critical for API latency on large tables.</p>"},
-{n:111,t:"Transactions",k:"m",c:"p9",g:"Units of work with all-or-nothing semantics.",h:"<p>BEGIN → statements → COMMIT/ROLLBACK.</p>"},
-{n:112,t:"ACID",k:"m",c:"p9",g:"Atomicity, Consistency, Isolation, Durability guarantees.",h:"<p>The contract many backends rely on from their primary database.</p>"},
-{n:113,t:"Connection Pools",k:"m",c:"p9",g:"Reuse DB connections instead of opening one per request.",h:"<p>HikariCP in Spring Boot is a common pool implementation.</p>"},
-{n:114,t:"What is a Server?",k:"st",c:"p10",g:"Software (on a machine) that accepts requests and returns responses.",h:"<p>Can mean the machine, the process, or the role in a client–server model.</p>"},
-{n:115,t:"Request Lifecycle",k:"f",c:"p10",g:"Path of one request from accept to response.",h:"<pre class=\"dia flow\">Accept connection\n   ↓\nParse request\n   ↓\nAuth / routing / business logic\n   ↓\nDB / cache / other services\n   ↓\nBuild response\n   ↓\nWrite to client</pre>"},
-{n:116,t:"Application Servers",k:"m",c:"p10",g:"Runtimes that host and manage web applications.",h:"<p>Tomcat, Jetty, Netty-based stacks, etc.</p>"},
-{n:117,t:"Tomcat",k:"m",c:"p10",g:"Popular Java servlet container; embedded in many Spring Boot apps.",h:"<p>Handles HTTP threads and servlet dispatch.</p>"},
-{n:118,t:"Spring Boot Internals",k:"m",c:"p10",g:"Auto-configuration, embedded server, and application context.",h:"<p>Starts an embedded container and wires beans for your APIs.</p>"},
-{n:119,t:"Thread Pools",k:"m",c:"p10",g:"Bounded worker threads for concurrent request handling.",h:"<p>Too small → queueing; too large → context-switch and memory pressure.</p>"},
-{n:120,t:"Connection Pools",k:"m",c:"p10",g:"Pools for outbound resources (DB, HTTP clients).",h:"<p>Prevent connection storms under traffic spikes.</p>"},
-{n:121,t:"Caching",k:"m",c:"p10",g:"Store hot data closer/faster to avoid repeated work.",h:"<p>In-process, Redis, CDN — each layer has consistency trade-offs.</p>"},
-{n:122,t:"Logging",k:"m",c:"p10",g:"Record events for debugging and audit.",h:"<p>Structured logs + correlation IDs make distributed debugging possible.</p>"},
-{n:123,t:"Monitoring",k:"m",c:"p10",g:"Metrics, health checks, and alerts on live systems.",h:"<p>Latency, error rate, saturation — know when the service is unhealthy.</p>"},
-{n:124,t:"Data Centers",k:"st",c:"p11",g:"Buildings full of networked servers, power, and cooling.",h:"<p>Cloud regions are collections of data centers.</p>"},
-{n:125,t:"Virtual Machines",k:"st",c:"p11",g:"Software-emulated computers on shared physical hosts.",h:"<p>Isolation and sizing without buying bare metal.</p>"},
-{n:126,t:"Containers",k:"st",c:"p11",g:"Lightweight packaged processes with isolated filesystem/network views.",h:"<p>Share the host kernel; start faster and pack denser than many VMs.</p>"},
-{n:127,t:"Docker",k:"m",c:"p11",g:"Popular tool to build and run container images.",h:"<p>Dockerfile → image → container running your Spring Boot JAR.</p>"},
-{n:128,t:"Kubernetes",k:"m",c:"p11",g:"Orchestrates containers across a cluster.",h:"<p>Deployments, services, scaling, and self-healing for microservices.</p>"},
-{n:129,t:"Load Balancers",k:"f",c:"p11",g:"Distribute traffic across healthy backend instances.",h:"<pre class=\"dia flow\">Clients\n   ↓\nLoad balancer\n   ↓\nApp instance 1 / 2 / N</pre>"},
-{n:130,t:"CDN",k:"st",c:"p11",g:"Edge caches that serve static (and some dynamic) content near users.",h:"<p>Cuts latency for assets and can shield origins.</p>"},
-{n:131,t:"Cloud Storage",k:"st",c:"p11",g:"Object/block/file storage services (e.g. S3-style buckets).",h:"<p>Durable storage for uploads, backups, and static assets.</p>"},
-{n:132,t:"Cloud Networking",k:"st",c:"p11",g:"VPCs, subnets, security groups, gateways in the cloud.",h:"<p>Your services’ private network topology in AWS/GCP/Azure.</p>"},
-{n:133,t:"Monolith vs Microservices",k:"st",c:"p12",g:"One deployable vs many collaborating services.",h:"<p>Trade simplicity of a monolith for independent scale/deploy of microservices.</p>"},
-{n:134,t:"Service Communication",k:"m",c:"p12",g:"Sync (HTTP/gRPC) and async (messaging) between services.",h:"<p>Choose based on coupling, latency, and failure modes.</p>"},
-{n:135,t:"API Gateways",k:"m",c:"p12",g:"Single entry that routes, authenticates, and rate-limits.",h:"<p>Clients talk to the gateway; gateway talks to internal services.</p>"},
-{n:136,t:"Messaging Systems",k:"m",c:"p12",g:"Brokers for async events and work queues (Kafka, RabbitMQ…).",h:"<p>Decouple producers from consumers and buffer load.</p>"},
-{n:137,t:"Event-Driven Architecture",k:"m",c:"p12",g:"Components react to events rather than only direct calls.",h:"<p>Improves decoupling; needs careful delivery and schema design.</p>"},
-{n:138,t:"Distributed Databases",k:"st",c:"p12",g:"Data spread across nodes for scale or locality.",h:"<p>Replication and sharding introduce consistency questions.</p>"},
-{n:139,t:"Consistency",k:"st",c:"p12",g:"How up-to-date and agreeing replicas/views are.",h:"<p>Strong vs eventual consistency — pick what the domain allows.</p>"},
-{n:140,t:"Scalability",k:"st",c:"p12",g:"Ability to handle growth by adding resources.",h:"<p>Vertical (bigger box) vs horizontal (more boxes).</p>"},
-{n:141,t:"Fault Tolerance",k:"st",c:"p12",g:"Continue operating when parts fail.",h:"<p>Retries, timeouts, circuit breakers, redundancy.</p>"},
-{n:142,t:"Observability",k:"m",c:"p12",g:"Logs, metrics, and traces to understand system behavior.",h:"<p>You cannot operate what you cannot see across services.</p>"},
-{n:143,t:"Complete data flow",k:"f",c:"p13",g:"From user input through the stack and back with a response.",h:"<p>Every chapter in this roadmap is a station on this path. When something breaks in production, locate which station failed.</p><div class=\"callout ci\"><b>Check yourself:</b> explain this flow out loud without notes — that is the final goal of the document.</div>"}
+{n:72,t:"Local Network vs Global Network",k:"st",c:"p6",g:"How IP and MAC work inside a LAN versus across the Internet.",h:"<p>On a local network, MAC delivers to the destination device. Across the Internet, MAC only reaches the next hop; IP carries the packet toward the destination network. Open <b>Additional Explanation</b> for the full walkthrough.</p>"},
+{n:73,t:"Subnet",k:"st",c:"p6",g:"A slice of an IP network defined by a mask/prefix.",h:"<p>Cloud VPCs are built from subnets for isolation and routing.</p>"},
+{n:74,t:"Router",k:"st",c:"p6",g:"Forwards packets between networks using IP.",h:"<p>Home gateways and cloud route tables are routers in practice.</p>"},
+{n:75,t:"Switch",k:"st",c:"p6",g:"Forwards frames within a local network using MAC learning.",h:"<p>Connects machines on the same LAN/segment.</p>"},
+{n:76,t:"Modem",k:"st",c:"p6",g:"Modulates signals between digital networks and access links (e.g. ISP).",h:"<p>Often combined with a router in home equipment.</p>"},
+{n:77,t:"DNS",k:"st",c:"p6",g:"Maps human names to IP addresses.",h:"<p>Before HTTP to api.example.com, a DNS lookup finds the IP.</p>"},
+{n:78,t:"ISP",k:"st",c:"p6",g:"Internet Service Provider — connects you to the broader Internet.",h:"<p>Transit path from client networks to public destinations.</p>"},
+{n:79,t:"Internet Overview",k:"st",c:"p6",g:"Global interconnection of networks using IP and shared protocols.",h:"<p>No single owner — peering and routing stitch it together.</p>"},
+{n:80,t:"TCP/IP Model",k:"st",c:"p7",g:"Practical layered model: link, internet, transport, application.",h:"<p>Backend traffic is almost always TCP or UDP over IP.</p>"},
+{n:81,t:"OSI Model",k:"st",c:"p7",g:"Seven-layer teaching model for network functions.",h:"<p>Useful vocabulary even when real stacks collapse layers.</p>"},
+{n:82,t:"Ethernet",k:"st",c:"p7",g:"Dominant LAN link technology using frames and MAC addresses.",h:"<p>Data centers and offices run on Ethernet (or Wi-Fi above it).</p>"},
+{n:83,t:"IP",k:"st",c:"p7",g:"Internet Protocol — addressing and routing of packets.",h:"<p>Best-effort delivery; reliability is left to upper layers like TCP.</p>"},
+{n:84,t:"TCP",k:"st",c:"p7",g:"Reliable, ordered byte streams between applications.",h:"<p>HTTP and most database protocols ride on TCP.</p>"},
+{n:85,t:"UDP",k:"st",c:"p7",g:"Lightweight datagrams without connection or delivery guarantees.",h:"<p>Used where latency matters more than perfect reliability (DNS, some media).</p>"},
+{n:86,t:"Ports",k:"st",c:"p7",g:"16-bit numbers that multiplex services on one IP.",h:"<p>443 for HTTPS, 5432 for Postgres, 8080 for many Spring Boot apps.</p>"},
+{n:87,t:"Sockets",k:"m",c:"p7",g:"OS endpoints combining IP + port + protocol for communication.",h:"<p>Servers listen on sockets; clients connect to them.</p>"},
+{n:88,t:"Packet Flow",k:"f",c:"p7",g:"End-to-end path a packet takes across devices.",h:"<pre class=\"dia flow\">App data\n   ↓\nTCP/UDP segment\n   ↓\nIP packet\n   ↓\nEthernet frame\n   ↓\nWire / Wi-Fi</pre>"},
+{n:89,t:"Reliability",k:"st",c:"p7",g:"TCP retries, acknowledgements, and ordering to survive loss.",h:"<p>Does not replace application-level idempotency for duplicate requests.</p>"},
+{n:90,t:"Error Handling",k:"st",c:"p7",g:"Detection and recovery from corruption or failed delivery.",h:"<p>Checksums, retransmits, and ICMP errors participate at different layers.</p>"},
+{n:91,t:"Browser Architecture",k:"st",c:"p8",g:"UI, networking, rendering, and JS engine in the client.",h:"<p>Browsers are sophisticated HTTP clients of your backend.</p>"},
+{n:92,t:"URL",k:"st",c:"p8",g:"Address of a resource: scheme, host, path, query, fragment.",h:"<p>https://api.example.com/users?id=1 encodes where and what to fetch.</p>"},
+{n:93,t:"DNS Resolution",k:"f",c:"p8",g:"Name → IP before the TCP connection starts.",h:"<pre class=\"dia flow\">URL hostname\n   ↓\nDNS lookup\n   ↓\nIP address\n   ↓\nTCP connect</pre>"},
+{n:94,t:"HTTP",k:"st",c:"p8",g:"Application protocol for requests and responses on the web.",h:"<p>Methods, status codes, headers, and bodies are the language of REST APIs.</p>"},
+{n:95,t:"HTTPS",k:"st",c:"p8",g:"HTTP over a TLS-secured channel.",h:"<p>Encrypts and authenticates the connection; required in production.</p>"},
+{n:96,t:"TLS/SSL",k:"st",c:"p8",g:"Cryptographic handshake and encryption under HTTPS.",h:"<p>Certificates prove server identity; TLS versions and ciphers matter for security.</p>"},
+{n:97,t:"Cookies",k:"st",c:"p8",g:"Small data the server asks the browser to store and send back.",h:"<p>Often carry session identifiers (with Secure/HttpOnly flags).</p>"},
+{n:98,t:"Sessions",k:"m",c:"p8",g:"Server-side (or token) state tying requests to a logged-in user.",h:"<p>Sticky sessions, session stores, and JWT are common patterns.</p>"},
+{n:99,t:"Authentication",k:"m",c:"p8",g:"Proving who the caller is.",h:"<p>Passwords, OAuth, API keys, mTLS — verify identity first.</p>"},
+{n:100,t:"Authorization",k:"m",c:"p8",g:"Deciding what an authenticated caller may do.",h:"<p>Roles, scopes, and policies gate endpoints and data.</p>"},
+{n:101,t:"REST APIs",k:"m",c:"p8",g:"HTTP APIs organized around resources and standard verbs.",h:"<p>Backend developers design and implement these contracts.</p>"},
+{n:102,t:"JSON",k:"st",c:"p8",g:"Common text format for request/response bodies.",h:"<p>Language-independent; watch encoding, dates, and null handling.</p>"},
+{n:103,t:"Why Databases Exist?",k:"st",c:"p9",g:"Durable, queryable, multi-user storage with rules and concurrency control.",h:"<p>Files alone do not give transactions, indexes, or safe concurrent writes.</p>"},
+{n:104,t:"Data Persistence",k:"st",c:"p9",g:"Keeping data across process restarts and crashes.",h:"<p>Databases write durable state; RAM alone is not enough.</p>"},
+{n:105,t:"Tables",k:"st",c:"p9",g:"Named relations holding rows of a defined shape.",h:"<p>The primary structure in relational databases.</p>"},
+{n:106,t:"Rows",k:"st",c:"p9",g:"Single records / tuples in a table.",h:"<p>One user, one order, one product — typically one row each.</p>"},
+{n:107,t:"Columns",k:"st",c:"p9",g:"Named fields with types across all rows.",h:"<p>id, email, created_at are columns.</p>"},
+{n:108,t:"Keys",k:"st",c:"p9",g:"Identifiers and uniqueness constraints (primary, foreign, unique).",h:"<p>Keys protect identity and relationships.</p>"},
+{n:109,t:"Relationships",k:"st",c:"p9",g:"How tables link (1:1, 1:N, N:M).",h:"<p>Foreign keys express and enforce those links.</p>"},
+{n:110,t:"SQL",k:"m",c:"p9",g:"Language to define and query relational data.",h:"<p>SELECT/INSERT/UPDATE/DELETE plus DDL for schema.</p>"},
+{n:111,t:"Indexes",k:"st",c:"p9",g:"Auxiliary structures that speed lookups at write/storage cost.",h:"<p>Critical for API latency on large tables.</p>"},
+{n:112,t:"Transactions",k:"m",c:"p9",g:"Units of work with all-or-nothing semantics.",h:"<p>BEGIN → statements → COMMIT/ROLLBACK.</p>"},
+{n:113,t:"ACID",k:"m",c:"p9",g:"Atomicity, Consistency, Isolation, Durability guarantees.",h:"<p>The contract many backends rely on from their primary database.</p>"},
+{n:114,t:"Connection Pools",k:"m",c:"p9",g:"Reuse DB connections instead of opening one per request.",h:"<p>HikariCP in Spring Boot is a common pool implementation.</p>"},
+{n:115,t:"What is a Server?",k:"st",c:"p10",g:"Software (on a machine) that accepts requests and returns responses.",h:"<p>Can mean the machine, the process, or the role in a client–server model.</p>"},
+{n:116,t:"Request Lifecycle",k:"f",c:"p10",g:"Path of one request from accept to response.",h:"<pre class=\"dia flow\">Accept connection\n   ↓\nParse request\n   ↓\nAuth / routing / business logic\n   ↓\nDB / cache / other services\n   ↓\nBuild response\n   ↓\nWrite to client</pre>"},
+{n:117,t:"Application Servers",k:"m",c:"p10",g:"Runtimes that host and manage web applications.",h:"<p>Tomcat, Jetty, Netty-based stacks, etc.</p>"},
+{n:118,t:"Tomcat",k:"m",c:"p10",g:"Popular Java servlet container; embedded in many Spring Boot apps.",h:"<p>Handles HTTP threads and servlet dispatch.</p>"},
+{n:119,t:"Spring Boot Internals",k:"m",c:"p10",g:"Auto-configuration, embedded server, and application context.",h:"<p>Starts an embedded container and wires beans for your APIs.</p>"},
+{n:120,t:"Thread Pools",k:"m",c:"p10",g:"Bounded worker threads for concurrent request handling.",h:"<p>Too small → queueing; too large → context-switch and memory pressure.</p>"},
+{n:121,t:"Connection Pools",k:"m",c:"p10",g:"Pools for outbound resources (DB, HTTP clients).",h:"<p>Prevent connection storms under traffic spikes.</p>"},
+{n:122,t:"Caching",k:"m",c:"p10",g:"Store hot data closer/faster to avoid repeated work.",h:"<p>In-process, Redis, CDN — each layer has consistency trade-offs.</p>"},
+{n:123,t:"Logging",k:"m",c:"p10",g:"Record events for debugging and audit.",h:"<p>Structured logs + correlation IDs make distributed debugging possible.</p>"},
+{n:124,t:"Monitoring",k:"m",c:"p10",g:"Metrics, health checks, and alerts on live systems.",h:"<p>Latency, error rate, saturation — know when the service is unhealthy.</p>"},
+{n:125,t:"Data Centers",k:"st",c:"p11",g:"Buildings full of networked servers, power, and cooling.",h:"<p>Cloud regions are collections of data centers.</p>"},
+{n:126,t:"Virtual Machines",k:"st",c:"p11",g:"Software-emulated computers on shared physical hosts.",h:"<p>Isolation and sizing without buying bare metal.</p>"},
+{n:127,t:"Containers",k:"st",c:"p11",g:"Lightweight packaged processes with isolated filesystem/network views.",h:"<p>Share the host kernel; start faster and pack denser than many VMs.</p>"},
+{n:128,t:"Docker",k:"m",c:"p11",g:"Popular tool to build and run container images.",h:"<p>Dockerfile → image → container running your Spring Boot JAR.</p>"},
+{n:129,t:"Kubernetes",k:"m",c:"p11",g:"Orchestrates containers across a cluster.",h:"<p>Deployments, services, scaling, and self-healing for microservices.</p>"},
+{n:130,t:"Load Balancers",k:"f",c:"p11",g:"Distribute traffic across healthy backend instances.",h:"<pre class=\"dia flow\">Clients\n   ↓\nLoad balancer\n   ↓\nApp instance 1 / 2 / N</pre>"},
+{n:131,t:"CDN",k:"st",c:"p11",g:"Edge caches that serve static (and some dynamic) content near users.",h:"<p>Cuts latency for assets and can shield origins.</p>"},
+{n:132,t:"Cloud Storage",k:"st",c:"p11",g:"Object/block/file storage services (e.g. S3-style buckets).",h:"<p>Durable storage for uploads, backups, and static assets.</p>"},
+{n:133,t:"Cloud Networking",k:"st",c:"p11",g:"VPCs, subnets, security groups, gateways in the cloud.",h:"<p>Your services’ private network topology in AWS/GCP/Azure.</p>"},
+{n:134,t:"Monolith vs Microservices",k:"st",c:"p12",g:"One deployable vs many collaborating services.",h:"<p>Trade simplicity of a monolith for independent scale/deploy of microservices.</p>"},
+{n:135,t:"Service Communication",k:"m",c:"p12",g:"Sync (HTTP/gRPC) and async (messaging) between services.",h:"<p>Choose based on coupling, latency, and failure modes.</p>"},
+{n:136,t:"API Gateways",k:"m",c:"p12",g:"Single entry that routes, authenticates, and rate-limits.",h:"<p>Clients talk to the gateway; gateway talks to internal services.</p>"},
+{n:137,t:"Messaging Systems",k:"m",c:"p12",g:"Brokers for async events and work queues (Kafka, RabbitMQ…).",h:"<p>Decouple producers from consumers and buffer load.</p>"},
+{n:138,t:"Event-Driven Architecture",k:"m",c:"p12",g:"Components react to events rather than only direct calls.",h:"<p>Improves decoupling; needs careful delivery and schema design.</p>"},
+{n:139,t:"Distributed Databases",k:"st",c:"p12",g:"Data spread across nodes for scale or locality.",h:"<p>Replication and sharding introduce consistency questions.</p>"},
+{n:140,t:"Consistency",k:"st",c:"p12",g:"How up-to-date and agreeing replicas/views are.",h:"<p>Strong vs eventual consistency — pick what the domain allows.</p>"},
+{n:141,t:"Scalability",k:"st",c:"p12",g:"Ability to handle growth by adding resources.",h:"<p>Vertical (bigger box) vs horizontal (more boxes).</p>"},
+{n:142,t:"Fault Tolerance",k:"st",c:"p12",g:"Continue operating when parts fail.",h:"<p>Retries, timeouts, circuit breakers, redundancy.</p>"},
+{n:143,t:"Observability",k:"m",c:"p12",g:"Logs, metrics, and traces to understand system behavior.",h:"<p>You cannot operate what you cannot see across services.</p>"},
+{n:144,t:"Complete data flow",k:"f",c:"p13",g:"From user input through the stack and back with a response.",h:"<p>Every chapter in this roadmap is a station on this path. When something breaks in production, locate which station failed.</p><div class=\"callout ci\"><b>Check yourself:</b> explain this flow out loud without notes — that is the final goal of the document.</div>"}
 ];
 
 const SW={"p0": "#060f1e", "p1": "#1e3a8a", "p2": "#9d174d", "p3": "#6d28d9", "p4": "#0f766e", "p5": "#155e75", "p6": "#b35c00", "p7": "#065f46", "p8": "#7c2d12", "p9": "#1d4ed8", "p10": "#be185d", "p11": "#5b21b6", "p12": "#0e7490", "p13": "#166534"};
 
 
-const KEY='cnf-backend-foundations-known-v1';
+const KEY='cnf-backend-foundations-known-v2';
 let known=new Set();
 try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
 const saveKnown=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]));}catch(e){}};
